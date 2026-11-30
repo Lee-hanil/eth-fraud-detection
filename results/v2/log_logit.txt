@@ -1,0 +1,36 @@
+Type 'citation("pROC")' for a citation.
+
+다음의 패키지를 부착합니다: ‘pROC’
+
+The following objects are masked from ‘package:stats’:
+
+    cov, smooth, var
+
+train 6501행 / test 2787행 / 변수 37개
+사기 비율 train 17.8% / test 17.8%  (전부 정상으로 찍는 기준선 정확도 82.2%)
+필요한 패키지를 로딩중입니다: lattice
+
+=== 로지스틱 v2 OOF 성능 ===
+  cut   form Threshold OOF_F1 OOF_Precision OOF_Recall OOF_AUC
+ 0.90 linear      0.40 0.7762        0.7759     0.7765  0.9450
+ 0.95 linear      0.35 0.7783        0.7388     0.8223  0.9455
+ 1.00 linear      0.40 0.7871        0.7944     0.7800  0.9514
+ 0.90   quad      0.40 0.8242        0.8333     0.8154  0.9648
+ 0.95   quad      0.45 0.8292        0.8579     0.8024  0.9682
+ 1.00   quad      0.50 0.8300        0.8770     0.7877  0.9682
+선택: cut1.00_quad 
+
+===== [Logistic Regression] TEST 결과 (임계값은 OOF F1 최대: 0.50) =====
+혼동행렬 (행=실제, 열=예측), 임계값 0.5 
+    예측
+실제    0    1
+   0 2216   74
+   1   91  406
+               Model   Rule Threshold Accuracy Precision Recall     F1    AUC
+ Logistic Regression    0.5       0.5   0.9408    0.8458 0.8169 0.8311 0.9703
+ Logistic Regression oof_f1       0.5   0.9408    0.8458 0.8169 0.8311 0.9703
+  TP FP FN   TN
+ 406 74 91 2216
+ 406 74 91 2216
+저장: results/v2/logit_test_result.csv, logit_oof.rds, logit_test_pred.rds
+Rscript R/v2/05_logit_v2.R  10.57s user 2.55s system 256% cpu 5.125 total

@@ -1,0 +1,48 @@
+Type 'citation("pROC")' for a citation.
+
+다음의 패키지를 부착합니다: ‘pROC’
+
+The following objects are masked from ‘package:stats’:
+
+    cov, smooth, var
+
+train 6501행 / test 2787행 / 변수 37개
+사기 비율 train 17.8% / test 17.8%  (전부 정상으로 찍는 기준선 정확도 82.2%)
+randomForest 4.7-1.2
+Type rfNews() to see new features/changes/bug fixes.
+
+다음의 패키지를 부착합니다: ‘randomForest’
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+
+=== 랜덤포레스트 v2 OOF 상위 10개 ===
+ mtry nodesize Threshold OOF_F1 OOF_Precision OOF_Recall OOF_AUC
+   15        5      0.40 0.8868        0.9093     0.8654  0.9850
+   10        1      0.45 0.8866        0.9307     0.8464  0.9853
+   12        3      0.40 0.8860        0.9047     0.8680  0.9852
+   12        1      0.40 0.8845        0.9007     0.8689  0.9851
+   15        3      0.40 0.8840        0.9006     0.8680  0.9849
+    8        3      0.35 0.8837        0.8822     0.8852  0.9858
+   20        5      0.40 0.8834        0.9013     0.8663  0.9846
+   10        3      0.40 0.8833        0.9057     0.8619  0.9855
+    6        1      0.40 0.8832        0.9103     0.8576  0.9855
+   20        3      0.40 0.8831        0.8997     0.8671  0.9845
+선택: mtry15_node5 
+
+===== [Random Forest] TEST 결과 (임계값은 OOF F1 최대: 0.40) =====
+혼동행렬 (행=실제, 열=예측), 임계값 0.4 
+    예측
+실제    0    1
+   0 2250   40
+   1   59  438
+         Model   Rule Threshold Accuracy Precision Recall     F1    AUC  TP FP
+ Random Forest    0.5       0.5   0.9602    0.9406 0.8290 0.8813 0.9862 412 26
+ Random Forest oof_f1       0.4   0.9645    0.9163 0.8813 0.8985 0.9862 438 40
+ FN   TN
+ 85 2264
+ 59 2250
+저장: results/v2/rf_test_result.csv, rf_oof.rds, rf_test_pred.rds
+Rscript R/v2/$m.R  2170.54s user 58.26s system 594% cpu 6:14.90 total
